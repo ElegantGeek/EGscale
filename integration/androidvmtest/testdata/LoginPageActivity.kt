@@ -1,7 +1,7 @@
 // Copyright (c) Tailscale Inc & AUTHORS
 // SPDX-License-Identifier: BSD-3-Clause
 
-package com.tailscale.ipn.integrationprobe
+package com.eg.scale.integrationprobe
 
 import android.app.Activity
 import android.os.Bundle

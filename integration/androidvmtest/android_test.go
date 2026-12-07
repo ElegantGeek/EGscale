@@ -60,11 +60,11 @@ var (
 )
 
 const (
-	androidPackage    = "com.tailscale.ipn"
+	androidPackage    = "com.eg.scale"
 	mainActivity      = androidPackage + "/.MainActivity"
-	probePackage      = "com.tailscale.ipn.integrationprobe"
+	probePackage      = "com.eg.scale.integrationprobe"
 	probeReceiver     = probePackage + "/.NetprobeReceiver"
-	loginAction       = "com.tailscale.ipn.integration.LOGIN"
+	loginAction       = "com.eg.scale.integration.LOGIN"
 	authKey           = "tskey-integration-android"
 	debugKeystorePass = "android"
 	wantBody          = "hello-from-tsnet-android-integration"
@@ -284,7 +284,7 @@ func buildProbeAPK(t *testing.T, probePath string) string {
 	root := repoRoot(t)
 	dir := t.TempDir()
 	manifest := filepath.Join(dir, "AndroidManifest.xml")
-	if err := os.WriteFile(manifest, fmt.Appendf(nil, `<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tailscale.ipn.integrationprobe">
+	if err := os.WriteFile(manifest, fmt.Appendf(nil, `<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.eg.scale.integrationprobe">
     <uses-permission android:name="android.permission.INTERNET"/>
     <application android:debuggable="true" android:extractNativeLibs="true" android:label="Tailscale Integration Probe">
         <receiver android:name=".NetprobeReceiver" android:exported="true"/>
@@ -297,7 +297,7 @@ func buildProbeAPK(t *testing.T, probePath string) string {
                 <data android:scheme="http" android:host="%s"/>
             </intent-filter>
         </activity>
-        <provider android:name=".FilesProvider" android:authorities="com.tailscale.ipn.integrationprobe.files" android:exported="false" android:grantUriPermissions="true"/>
+        <provider android:name=".FilesProvider" android:authorities="com.eg.scale.integrationprobe.files" android:exported="false" android:grantUriPermissions="true"/>
     </application>
 </manifest>
 `, *emulatorHost), 0644); err != nil {

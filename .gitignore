@@ -66,3 +66,6 @@ tailscale.version
 
 # local tmp folder
 .tmp/
+
+# EGscale 发布签名（不进仓库）
+android/keystore.properties

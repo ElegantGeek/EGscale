@@ -314,7 +314,7 @@ func (e *androidEnv) waitForNewIdentity(t *testing.T, b *browserTailnet, previou
 }
 
 func TestCurrentAccount(t *testing.T) {
-	const dump = `<hierarchy rotation="0"><node package="com.tailscale.ipn" bounds="[0,0][1080,2400]"><node checked="%v" bounds="[0,300][1080,480]"><node text="user-2@fake-control.example.net" bounds="[150,320][800,370]" /></node><node clickable="true" checked="%v" bounds="[0,480][1080,660]"><node text="user-3@fake-control.example.net" bounds="[150,500][800,550]" /></node></node></hierarchy>`
+	const dump = `<hierarchy rotation="0"><node package="com.eg.scale" bounds="[0,0][1080,2400]"><node checked="%v" bounds="[0,300][1080,480]"><node text="user-2@fake-control.example.net" bounds="[150,320][800,370]" /></node><node clickable="true" checked="%v" bounds="[0,480][1080,660]"><node text="user-3@fake-control.example.net" bounds="[150,500][800,550]" /></node></node></hierarchy>`
 	for _, tt := range []struct {
 		name          string
 		first, second bool

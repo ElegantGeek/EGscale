@@ -1,6 +1,13 @@
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// 发布签名：keystore.properties 不进仓库，缺失时 release 构建回落到 debug 签名
+val keystoreProps =
+    Properties().apply {
+      val f = file("keystore.properties")
+      if (f.exists()) f.inputStream().use { load(it) }
+    }
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.serialization)
@@ -47,12 +54,24 @@ android {
   }
 
   flavorDimensions += "version"
-  namespace = "com.tailscale.ipn"
+  namespace = "com.eg.scale"
+
+  signingConfigs {
+    if (keystoreProps.isNotEmpty()) {
+      create("release") {
+        storeFile = file(keystoreProps.getProperty("storeFile"))
+        storePassword = keystoreProps.getProperty("storePassword")
+        keyAlias = keystoreProps.getProperty("keyAlias")
+        keyPassword = keystoreProps.getProperty("keyPassword")
+      }
+    }
+  }
 
   buildTypes {
     debug { manifestPlaceholders["leanbackRequired"] = isTV() }
 
     release {
+      if (keystoreProps.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
       manifestPlaceholders["leanbackRequired"] = isTV()
       isMinifyEnabled = true
       isShrinkResources = true

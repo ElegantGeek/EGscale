@@ -83,8 +83,8 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
-                <action android:name="com.tailscale.ipn.CONNECT_VPN" />
-                <action android:name="com.tailscale.ipn.DISCONNECT_VPN" />
+                <action android:name="com.eg.scale.CONNECT_VPN" />
+                <action android:name="com.eg.scale.DISCONNECT_VPN" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -126,9 +126,9 @@
             android:name="IPNReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.tailscale.ipn.CONNECT_VPN" />
-                <action android:name="com.tailscale.ipn.DISCONNECT_VPN" />
-                <action android:name="com.tailscale.ipn.USE_EXIT_NODE" />
+                <action android:name="com.eg.scale.CONNECT_VPN" />
+                <action android:name="com.eg.scale.DISCONNECT_VPN" />
+                <action android:name="com.eg.scale.USE_EXIT_NODE" />
             </intent-filter>
         </receiver>
 

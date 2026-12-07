@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,7 +32,6 @@ import com.eg.scale.BuildConfig
 import com.eg.scale.R
 import com.eg.scale.ui.Links
 import com.eg.scale.ui.components.Header
-import com.eg.scale.ui.theme.logoBackground
 import com.eg.scale.ui.util.AndroidTVUtil
 import com.eg.scale.ui.util.AppVersion
 
@@ -60,16 +58,6 @@ fun AboutView(backToSettings: () -> Unit) {
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState()),
     ) {
-      TailscaleLogoView(
-          usesOnBackgroundColors = true,
-          modifier =
-              Modifier.width(100.dp)
-                  .height(100.dp)
-                  .clip(RoundedCornerShape(50))
-                  .background(MaterialTheme.colorScheme.logoBackground)
-                  .padding(25.dp),
-      )
-
       Column(
           verticalArrangement =
               Arrangement.spacedBy(space = 2.dp, alignment = Alignment.CenterVertically),

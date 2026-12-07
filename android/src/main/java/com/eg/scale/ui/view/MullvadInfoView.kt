@@ -42,12 +42,6 @@ fun MullvadInfoView(nav: ExitNodePickerNav) {
         modifier = Modifier.padding(innerPadding),
     ) {
       item {
-        Image(
-            painter = painterResource(id = R.drawable.mullvad_logo),
-            contentDescription = stringResource(R.string.the_mullvad_vpn_logo),
-        )
-      }
-      item {
         Text(
             stringResource(R.string.mullvad_info_title),
             fontFamily = MaterialTheme.typography.titleLarge.fontFamily,

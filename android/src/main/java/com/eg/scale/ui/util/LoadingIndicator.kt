@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -19,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.eg.scale.ui.view.TailscaleLogoView
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -56,10 +56,9 @@ object LoadingIndicator {
               modifier = Modifier.fillMaxWidth(),
               horizontalAlignment = Alignment.CenterHorizontally,
           ) {
-            TailscaleLogoView(
-                true,
-                usesOnBackgroundColors = false,
-                Modifier.size(72.dp).alpha(0.4f),
+            CircularProgressIndicator(
+                modifier = Modifier.size(40.dp).alpha(0.45f),
+                strokeWidth = 2.5.dp,
             )
           }
         }

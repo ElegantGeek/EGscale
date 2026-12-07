@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -187,10 +188,9 @@ fun PingView(model: PingViewModel = viewModel()) {
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-              TailscaleLogoView(
-                  true,
-                  usesOnBackgroundColors = false,
-                  Modifier.size(36.dp).alpha(0.4f),
+              CircularProgressIndicator(
+                  modifier = Modifier.size(28.dp).alpha(0.4f),
+                  strokeWidth = 2.dp,
               )
             }
           }

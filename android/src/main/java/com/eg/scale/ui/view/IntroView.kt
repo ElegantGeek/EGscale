@@ -35,8 +35,6 @@ fun IntroView(onContinue: () -> Unit) {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center,
   ) {
-    TailscaleLogoView(modifier = Modifier.width(60.dp).height(60.dp))
-    Spacer(modifier = Modifier.height(40.dp))
     Text(
         modifier = Modifier.padding(start = 40.dp, end = 40.dp, bottom = 40.dp),
         text = stringResource(R.string.welcome1),

@@ -397,51 +397,6 @@ val ColorScheme.defaultTextColor: Color
         Color.Black
       }
 
-val ColorScheme.logoBackground: Color
-  @Composable
-  get() =
-      if (isSystemInDarkTheme()) {
-        Color(0xFFFFFFFF) // white
-      } else {
-        Color(0xFF1F1E1E)
-      }
-
-val ColorScheme.standaloneLogoDotEnabled: Color
-  @Composable
-  get() =
-      if (isSystemInDarkTheme()) {
-        Color(0xFFFFFFFF)
-      } else {
-        Color(0xFF000000)
-      }
-
-val ColorScheme.standaloneLogoDotDisabled: Color
-  @Composable
-  get() =
-      if (isSystemInDarkTheme()) {
-        Color(0x66FFFFFF)
-      } else {
-        Color(0x661F1E1E)
-      }
-
-val ColorScheme.onBackgroundLogoDotEnabled: Color
-  @Composable
-  get() =
-      if (isSystemInDarkTheme()) {
-        Color(0xFF141414)
-      } else {
-        Color(0xFFFFFFFF)
-      }
-
-val ColorScheme.onBackgroundLogoDotDisabled: Color
-  @Composable
-  get() =
-      if (isSystemInDarkTheme()) {
-        Color(0x66141414)
-      } else {
-        Color(0x66FFFFFF)
-      }
-
 val ColorScheme.exitNodeToggleButton: ButtonColors
   @Composable
   get() {

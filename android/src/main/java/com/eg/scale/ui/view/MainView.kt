@@ -44,6 +44,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -472,10 +473,9 @@ private fun StartingView() {
       verticalArrangement = Arrangement.Center,
       horizontalAlignment = Alignment.CenterHorizontally,
   ) {
-    TailscaleLogoView(
-        animated = true,
-        usesOnBackgroundColors = false,
-        Modifier.size(40.dp).alpha(0.3f),
+    CircularProgressIndicator(
+        modifier = Modifier.size(32.dp).alpha(0.35f),
+        strokeWidth = 2.dp,
     )
   }
 }
@@ -516,7 +516,6 @@ fun ConnectView(
           horizontalAlignment = Alignment.CenterHorizontally,
       ) {
         if (!isPrepared) {
-          TailscaleLogoView(modifier = Modifier.size(50.dp))
           Spacer(modifier = Modifier.size(1.dp))
           Text(
               text = stringResource(id = R.string.welcome_to_tailscale),
@@ -595,7 +594,6 @@ fun ConnectView(
             )
           }
         } else {
-          TailscaleLogoView(modifier = Modifier.size(50.dp))
           Spacer(modifier = Modifier.size(1.dp))
           Text(
               text = stringResource(id = R.string.welcome_to_tailscale),

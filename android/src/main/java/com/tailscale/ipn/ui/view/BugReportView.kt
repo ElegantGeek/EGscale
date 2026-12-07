@@ -74,7 +74,7 @@ fun contactText(): AnnotatedString {
       append(stringResource(id = R.string.bug_report_instructions_prefix))
     }
 
-    pushLink(LinkAnnotation.Url(Links.SUPPORT_URL))
+    // 入口保留，不打开官方支持链接
     withStyle(
         style =
             SpanStyle(

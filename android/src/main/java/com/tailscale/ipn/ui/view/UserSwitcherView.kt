@@ -95,24 +95,8 @@ fun UserSwitcherView(
               nextUserId = nextUserId,
           ),
       toggleHeaderMenu = { menuExpanded = it },
-      switchProfile = { profile ->
-        nextUserId = profile.ID
-        userSwitcherViewModel.switchProfile(profile) { result ->
-          if (result.isFailure) {
-            userSwitcherViewModel.showErrorDialog(ErrorDialogType.LOGOUT_FAILED)
-            nextUserId = null
-          } else {
-            userSwitcherNav.onNavigateHome()
-          }
-        }
-      },
-      addProfile = {
-        userSwitcherViewModel.addProfile { result ->
-          if (result.isFailure) {
-            userSwitcherViewModel.showErrorDialog(ErrorDialogType.ADD_PROFILE_FAILED)
-          }
-        }
-      },
+      switchProfile = { },
+      addProfile = { },
       logout = {
         userSwitcherViewModel.logout { result ->
           result
@@ -120,8 +104,8 @@ fun UserSwitcherView(
               .onFailure { userSwitcherViewModel.showErrorDialog(ErrorDialogType.LOGOUT_FAILED) }
         }
       },
-      login = { userSwitcherViewModel.login() },
-      showDeleteDialog = { showDeleteDialog = true },
+      login = { },
+      showDeleteDialog = { },
       nav = userSwitcherNav,
       isTv = AndroidTVUtil.isAndroidTV(),
   )

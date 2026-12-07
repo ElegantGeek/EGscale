@@ -224,7 +224,7 @@ fun MainView(
             PromptForMissingPermissions(viewModel)
 
             if (showKeyExpiry) {
-              netmap?.let { ExpiryNotification(netmap = it, action = { viewModel.login() }) }
+              netmap?.let { ExpiryNotification(netmap = it, action = { }) }
             }
             if (showExitNodePicker.value == ShowHide.Show) {
               ExitNodeStatus(
@@ -254,7 +254,7 @@ fun MainView(
                 state != Ipn.State.Stopping,
                 user,
                 { viewModel.toggleVpn(desiredState = !isOn) },
-                { viewModel.login() },
+                { },
                 loginAtUrl,
                 netmap?.SelfNode,
                 { viewModel.showVPNPermissionLauncherIfUnauthorized() },

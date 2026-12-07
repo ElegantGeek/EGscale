@@ -91,6 +91,10 @@ class LoginActionsDataSourceImpl :
           }
           .onSuccess { prefs ->
             prefs.WantRunning = true
+            // 上游 ipn.Prefs.ControlURL 的注释写明：EditPrefs 改不动它，
+            // 只有 Start(Options.UpdatePrefs) 里带的 ControlURL 才会被控制客户端使用。
+            // 不在这里补一次，界面填的自建地址会被忽略，登录地址仍回落到官方默认。
+            maskedPrefs?.ControlURL?.takeIf { it.isNotBlank() }?.let { prefs.ControlURL = it }
             val options = Ipn.Options(UpdatePrefs = prefs, AuthKey = authKey)
             client.start(options) { startResult ->
               startResult

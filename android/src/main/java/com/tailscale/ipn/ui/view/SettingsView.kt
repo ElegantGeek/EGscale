@@ -95,7 +95,7 @@ fun SettingsView(
       isTv = isAndroidTV(),
       toggleIsClientRemoteLoggingEnabled = settingsViewModel::toggleIsClientRemoteLoggingEnabled,
       showDisableLoggingDialog = { showDisableLoggingDialog = true },
-      openAdmin = { handler.openUri(Links.ADMIN_URL) },
+      openAdmin = { },
   )
 
   if (showDisableLoggingDialog) {

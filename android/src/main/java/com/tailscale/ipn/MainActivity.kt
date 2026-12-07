@@ -209,7 +209,11 @@ class MainActivity : ComponentActivity() {
           if (granted) {
             TSLog.d("VpnPermission", "VPN permission granted")
             appViewModel.setVpnPrepared(true)
-            App.get().startVPN()
+            // 未登录时起 VPN，后端会拿官方默认地址发起登录并弹出官方网页。
+            // 这里对未登录状态不做任何事：不启动 VPN，也不跳任何页面。
+            if (Notifier.state.value != Ipn.State.NeedsLogin) {
+              App.get().startVPN()
+            }
           } else {
             if (isAnotherVpnActive(this)) {
               TSLog.d("VpnPermission", "Another VPN is likely active")
@@ -418,7 +422,7 @@ class MainActivity : ComponentActivity() {
 
               composable<MainRoute>(enterTransition = { fadeIn(animationSpec = tween(150)) }) {
                 MainView(
-                    loginAtUrl = ::login,
+                    loginAtUrl = { },
                     navigation = mainViewNav,
                     viewModel = viewModel,
                 )
@@ -582,6 +586,14 @@ class MainActivity : ComponentActivity() {
     lifecycleScope.launch {
       Notifier.browseToURL.collect { url ->
         url?.let {
+          // 官方登录的自动跳转在这里终止：登录按钮已全部置空，能自动产生登录地址的
+          // 只剩官方控制面。收到官方地址就丢弃，不打开浏览器，也不跳任何页面。
+          // 自建入口是手动点的，地址不落在这里。
+          if (it.contains("tailscale.com", ignoreCase = true)) {
+            TSLog.d(TAG, "drop official login url")
+            Notifier.browseToURL.set(null)
+            return@let
+          }
           when (useQRCodeLogin()) {
             false -> Dispatchers.Main.run { login(it) }
             true -> loginQRCode.set(it)

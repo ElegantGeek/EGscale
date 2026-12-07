@@ -29,9 +29,8 @@ fun PrimaryActionButton(onClick: () -> Unit, content: @Composable RowScope.() ->
 
 @Composable
 fun OpenURLButton(title: String, url: String) {
-  val handler = LocalUriHandler.current
-
-  TextButton(onClick = { handler.openUri(url) }) {
+  // 入口保留，不打开任何官方链接
+  TextButton(onClick = { }) {
     Text(
         title,
         style = MaterialTheme.typography.bodyMedium,
